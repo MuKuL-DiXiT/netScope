@@ -34,8 +34,8 @@ export default function Home() {
                         </div>
                     </div>
 
-                    <div className="md:w-1/3 flex justify-center min-h-128 translate-x-1/3 rounded-4xl rounded bg-white/20">
-                        {/* <img src="" alt="" className="w-1/2 max-w-md" /> */}
+                    <div className="md:w-1/3 flex justify-center min-h-128 translate-x-1/5 rounded-4xl shadow-2xl shadow-amber-100 bg-white/20">
+                        <Image src='/assets/hero_image.png' alt="" fill className="shadow-xl shadow-mauve-900 rounded-4xl object-cover" />
                     </div>
                 </div>
             </section>
