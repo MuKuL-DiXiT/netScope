@@ -1,0 +1,69 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum DeviceStatus {
+  ONLINE
+  OFFLINE
+  WARNING
+  UNKNOWN
+}
+enum DeviceType {
+  SERVER
+  ROUTER
+  SWITCH
+  FIREWALL
+  COMPUTER
+  VM
+  CONTAINER
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  devices   Device[]
+  createdAt DateTime @default(now())
+}
+model Device {
+  id          String   @id @default(cuid())
+  name        String
+  ipAddress   String
+  hostname    String?
+  status      DeviceStatus
+  lastSeen    DateTime?
+  userId      String
+  user        User @relation(fields: [userId], references: [id])
+  pings       PingLog[]
+  alerts      Alert[]
+  createdAt   DateTime @default(now())
+}
+model PingLog {
+  id          String   @id @default(cuid())
+  latencyMs   Float?
+  packetLoss  Float?
+  status      DeviceStatus
+  timestamp   DateTime @default(now())
+  deviceId    String
+  device      Device @relation(fields: [deviceId], references:[id])
+  @@index([deviceId, timestamp])
+}
+model Alert {
+  id          String @id @default(cuid())
+  message     String
+  resolved    Boolean @default(false)
+  deviceId    String
+  device      Device @relation(fields: [deviceId], references: [id])
+  createdAt   DateTime @default(now())
+}
