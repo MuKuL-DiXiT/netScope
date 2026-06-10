@@ -29,12 +29,15 @@ enum DeviceType {
 }
 
 model User {
-  id        String   @id @default(cuid())
-  name      String
-  email     String   @unique
-  password  String
-  devices   Device[]
-  createdAt DateTime @default(now())
+  id          String   @id @default(cuid())
+  name        String
+  email       String   @unique
+  password    String
+  isVerified  Boolean  @default(false)
+  otp         String?
+  otpExpires  DateTime?
+  devices     Device[]
+  createdAt   DateTime @default(now())
 }
 model Device {
   id          String   @id @default(cuid())
@@ -44,7 +47,7 @@ model Device {
   status      DeviceStatus
   lastSeen    DateTime?
   userId      String
-  user        User @relation(fields: [userId], references: [id])
+  user        User @relation(fields: [userId], references: [id], onDelete: Cascade)
   pings       PingLog[]
   alerts      Alert[]
   createdAt   DateTime @default(now())
@@ -56,7 +59,7 @@ model PingLog {
   status      DeviceStatus
   timestamp   DateTime @default(now())
   deviceId    String
-  device      Device @relation(fields: [deviceId], references:[id])
+  device      Device @relation(fields: [deviceId], references:[id], onDelete: Cascade)
   @@index([deviceId, timestamp])
 }
 model Alert {
@@ -64,6 +67,6 @@ model Alert {
   message     String
   resolved    Boolean @default(false)
   deviceId    String
-  device      Device @relation(fields: [deviceId], references: [id])
+  device      Device @relation(fields: [deviceId], references: [id], onDelete: Cascade)
   createdAt   DateTime @default(now())
 }
