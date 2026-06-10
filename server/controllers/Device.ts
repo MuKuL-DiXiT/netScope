@@ -1,14 +1,15 @@
-import type { Request, Response } from "express";
+import type { Response } from "express";
 import { prisma } from "../lib/prisma.js";
 import { pingHost } from "../utility/pingHost.js";
+import type { AuthenticatedRequest } from "../middlewares/authenticator.js";
 
-export async function addDevice(req: Request, res: Response) {
+export async function addDevice(req: AuthenticatedRequest, res: Response) {
     try {
         const { name, hostname, ipAddress } = req.body;
 
-        const userId = "cmq6twarx0000pis84ft5bnb4";
+        const userId = req.user?.id;
 
-        if (!ipAddress) {
+        if (!ipAddress || !userId) {
             return res.status(400).json({
                 message: "Invalid data or no data provided",
             });
