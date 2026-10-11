@@ -1,0 +1,17 @@
+---
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  misc-*,
+  performance-*,
+  portability-*,
+  readability-*,
+  -readability-magic-numbers,
+  -bugprone-easily-swappable-parameters,
+  -cert-err33-c,
+  -readability-identifier-length
+WarningsAsErrors: ''
+HeaderFilterRegex: '^src/.*'
+...

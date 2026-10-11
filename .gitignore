@@ -1,0 +1,14 @@
+# West workspace and build artifacts
+.west/
+deps/
+build/
+build_*/
+twister-out/
+twister-out.*/
+
+# Editor & OS files
+.DS_Store
+*.swp
+*~
+.vscode/
+compile_commands.json
