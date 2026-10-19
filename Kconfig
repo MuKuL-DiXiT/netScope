@@ -1,0 +1,77 @@
+mainmenu "SensorHub Configuration"
+
+menu "SensorHub Pipeline"
+
+config SENSORHUB_QUEUE_DEPTH
+	int "Sensor reading k_msgq depth (messages)"
+	default 16
+	range 4 256
+	help
+	  Maximum number of sensor_reading_t messages buffered between
+	  producer threads and the processor thread.
+
+config SENSORHUB_TEMP_PERIOD_MS
+	int "Temperature sensor sample period (ms)"
+	default 500
+	range 50 60000
+	help
+	  Sampling interval for the simulated temperature sensor thread.
+
+config SENSORHUB_HUM_PERIOD_MS
+	int "Humidity sensor sample period (ms)"
+	default 750
+	range 50 60000
+	help
+	  Sampling interval for the simulated humidity sensor thread.
+
+config SENSORHUB_MOTION_PERIOD_MS
+	int "Motion sensor sample period (ms)"
+	default 250
+	range 50 60000
+	help
+	  Sampling interval for the simulated motion sensor thread.
+
+config SENSORHUB_REPORT_PERIOD_MS
+	int "Logger summary reporting period (ms)"
+	default 5000
+	range 500 60000
+	help
+	  Interval at which the reporting thread logs pipeline summaries.
+
+config SENSORHUB_WATCHDOG_TIMEOUT_MS
+	int "Sensor stall detection timeout (ms)"
+	default 3000
+	range 500 60000
+	help
+	  Maximum time allowed without a heartbeat from a sensor thread
+	  before the health monitor flags it as stalled.
+
+config SENSORHUB_WATCHDOG_CHECK_MS
+	int "Health monitor polling period (ms)"
+	default 1000
+	range 100 10000
+	help
+	  Period at which the health monitor checks sensor heartbeats.
+
+config SENSORHUB_MOVING_AVG_WINDOW
+	int "Moving average window size (samples)"
+	default 8
+	range 2 64
+	help
+	  Number of valid samples in the per-sensor moving average ring buffer.
+
+config SENSORHUB_PRNG_SEED
+	int "Deterministic PRNG seed for sensor noise"
+	default 42
+	help
+	  Initial seed for the deterministic xorshift32 noise generator.
+
+config SENSORHUB_AUTO_START_THREADS
+	bool "Auto-start pipeline background threads"
+	default y
+	help
+	  Disable in unit tests that exercise pipeline functions directly.
+
+endmenu
+
+source "Kconfig.zephyr"
